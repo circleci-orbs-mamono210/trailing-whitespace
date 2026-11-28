@@ -21,16 +21,10 @@ The check fails when trailing spaces or tabs are found.
 
 ## Usage
 
-Add the Orb to your CircleCI configuration:
+### Run the command in your own job
 
-```yaml
-version: 2.1
-
-orbs:
-  trailing-whitespace: orbss/trailing-whitespace@1.0.0
-```
-
-Create a job using the default executor and the `execute` command:
+Use the `default` executor and run `checkout` before `execute`. This example uses
+v1.0.0 and also works with v1.1.0.
 
 ```yaml
 version: 2.1
@@ -51,19 +45,46 @@ workflows:
       - trailing-whitespace
 ```
 
-## Checkout requirement
+### Call the check job from a workflow (v1.1.0)
 
-The `trailing-whitespace/execute` command checks files tracked by Git.
-
-Run the CircleCI `checkout` step before executing the command:
+The `check` job checks out the repository and runs `execute`. Give it the name
+`trailing-whitespace` so that `after-check` can wait for it using `requires`.
 
 ```yaml
-steps:
-  - checkout
-  - trailing-whitespace/execute
+version: 2.1
+
+orbs:
+  trailing-whitespace: orbss/trailing-whitespace@1.1.0
+
+jobs:
+  after-check:
+    executor: trailing-whitespace/default
+    steps:
+      - run: echo "Whitespace check passed"
+
+workflows:
+  check:
+    jobs:
+      - trailing-whitespace/check:
+          name: trailing-whitespace
+      - after-check:
+          requires:
+            - trailing-whitespace
 ```
 
-Files that are not tracked by Git are not checked.
+Set `image` or `resource_class` on `trailing-whitespace/check` to override the
+defaults of `cimg/python:3.14` and `small`. The supported resource classes are
+`small`, `medium`, `medium+`, and `large`.
+
+## Checkout requirement
+
+Choose a custom image that supports CircleCI's `checkout` step and has Git and
+Bash on `PATH`. Include an SSH client if your checkout uses SSH.
+[CircleCI custom image requirements](https://circleci.com/docs/guides/execute/custom-images/)
+
+The check uses `git grep` to inspect tracked files. Bash expands `\r` inside
+`$'[[:blank:]]+\r$'` to a carriage return, so the pattern catches spaces or tabs
+immediately before the CR in a CRLF line ending.
 
 ## Check behavior
 

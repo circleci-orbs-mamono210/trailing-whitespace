@@ -1,0 +1,22 @@
+---
+description: "Check Git-tracked text files for trailing spaces and tabs."
+
+parameters:
+  image:
+    type: string
+    default: "cimg/python:3.14"
+    description: "Docker image used for checkout and the whitespace check."
+  resource_class:
+    type: enum
+    default: "small"
+    enum: ["small", "medium", "medium+", "large"]
+    description: "Resource class for the Docker executor."
+
+executor:
+  name: default
+  image: <<parameters.image>>
+  resource_class: <<parameters.resource_class>>
+
+steps:
+  - checkout
+  - execute
