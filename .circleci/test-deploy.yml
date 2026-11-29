@@ -16,6 +16,13 @@ jobs:
       - checkout
       - trailing-whitespace/execute
 
+  after-dev-check:
+    executor: trailing-whitespace/default
+    steps:
+      - run:
+          name: Confirm dev-check succeeded
+          command: echo "dev-check succeeded"
+
   regression-tests:
     executor: trailing-whitespace/default
     steps:
@@ -39,6 +46,13 @@ workflows:
     jobs:
       - trailing-whitespace:
           filters: *filters
+
+      - trailing-whitespace/check:
+          name: dev-check
+
+      - after-dev-check:
+          requires:
+            - dev-check
 
       - regression-tests:
           filters: *filters
