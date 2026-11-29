@@ -9,6 +9,14 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.1.0]
+
+### Added
+
+- Added the public `check` job for checking tracked files from a workflow.
+  It accepts `image` and `resource_class` and runs `checkout` followed by
+  the existing `execute` command.
+
 ## [1.0.0] - 2026-08-15
 
 ### Changed

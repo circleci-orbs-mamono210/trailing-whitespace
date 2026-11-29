@@ -23,14 +23,13 @@ The check fails when trailing spaces or tabs are found.
 
 ### Run the command in your own job
 
-Use the `default` executor and run `checkout` before `execute`. This example uses
-v1.0.0 and also works with v1.1.0.
+Use the `default` executor and run `checkout` before `execute`.
 
 ```yaml
 version: 2.1
 
 orbs:
-  trailing-whitespace: orbss/trailing-whitespace@1.0.0
+  trailing-whitespace: orbss/trailing-whitespace@1.1.0
 
 jobs:
   trailing-whitespace:
