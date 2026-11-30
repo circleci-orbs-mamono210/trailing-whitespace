@@ -9,7 +9,7 @@ and this project adheres to
 
 ## [Unreleased]
 
-## [1.1.0]
+## [1.1.0] - 2026-11-30
 
 ### Added
 
