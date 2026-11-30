@@ -2,22 +2,26 @@
 version: 2.1
 
 orbs:
-  trailing-whitespace: orbss/trailing-whitespace@1.0.0
+  trailing-whitespace: orbss/trailing-whitespace@1.1.0
 
 jobs:
-  consumer-baseline-check:
+  after-check:
     executor: trailing-whitespace/default
     steps:
       - checkout
       - run:
           name: Confirm the consumer fixture is tracked
           command: git ls-files --error-unmatch -- tests/consumer/clean.txt
-      - trailing-whitespace/execute
 
 workflows:
-  consumer-pretag:
+  consumer-postrelease:
     jobs:
-      - consumer-baseline-check:
-          filters:
+      - trailing-whitespace/check:
+          name: trailing-whitespace
+          filters: &consumer-branch
             branches:
               only: verify/v1.1.0-consumer
+      - after-check:
+          requires:
+            - trailing-whitespace
+          filters: *consumer-branch
